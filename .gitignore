@@ -1,0 +1,13 @@
+# build output
+/build/
+/dist/
+/tools/mipsel/
+
+# editors
+/.vs/
+/.vscode/
+*.user
+CMakeUserPresets.json
+
+# fetched by scripts\fetch-wdk-redist.ps1
+/tools/wdk8/

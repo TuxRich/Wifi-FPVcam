@@ -1,0 +1,32 @@
+// FPVCamDriver: resources. SPDX-License-Identifier: GPL-2.0-or-later
+#include <winres.h>
+
+#pragma code_page(65001)
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+1 ICON "../app/res/fpvcam.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     FPVCAM_VERSION_COMMA
+PRODUCTVERSION  FPVCAM_VERSION_COMMA
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "FPVCam driver helper (WinUSB driver for the adapter)"
+            VALUE "ProductName", "FPVCam"
+            VALUE "FileVersion", FPVCAM_VERSION_TEXT
+            VALUE "ProductVersion", FPVCAM_VERSION_TEXT
+            VALUE "LegalCopyright", "GPL-3.0-or-later. Uses libwdi (LGPL-3.0), (c) Pete Batard and others."
+            VALUE "OriginalFilename", "FPVCamDriver.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

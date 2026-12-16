@@ -1,0 +1,6 @@
+[submodule "third_party/kepyur"]
+	path = third_party/kepyur
+	url = https://github.com/gilankpam/kepyur
+[submodule "third_party/libwdi"]
+	path = third_party/libwdi
+	url = https://github.com/pbatard/libwdi

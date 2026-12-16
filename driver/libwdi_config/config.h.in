@@ -1,0 +1,23 @@
+/* config.h for libwdi as FPVCam builds it (in place of libwdi's msvc/config.h): the WinUSB driver only, for
+ * 64-bit Windows only. Made by CMake from driver/libwdi_config/config.h.in. */
+#pragma once
+
+#if defined(_MSC_VER)
+#pragma warning(disable : 6258) /* libwdi uses TerminateThread() */
+#pragma warning(disable : 6387)
+#endif
+
+/* Microsoft's WDK 8.0 redistributable components (scripts/fetch-wdk-redist.ps1): the WinUSB and WDF co-installers
+ * that go into the driver package. */
+#define WDK_DIR "@FPVCAM_WDK_DIR@"
+#define WDF_VER 1011
+#define COINSTALLER_DIR "wdf"
+#define X64_DIR "x64"
+
+/* no libusb0, no libusbK, no user driver: LIBUSB0_DIR, LIBUSBK_DIR and USER_DIR stay undefined */
+
+#define OPT_M64
+
+/* log messages, with the debug ones available at run time (wdi_set_log_level) */
+#define INCLUDE_DEBUG_LOGGING
+#define ENABLE_LOGGING 1

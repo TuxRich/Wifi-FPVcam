@@ -1,0 +1,74 @@
+// FPVCam: resources. SPDX-License-Identifier: GPL-2.0-only
+#include <winres.h>
+#include "resource.h"
+
+#pragma code_page(65001)
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APP ICON "res/fpvcam.ico"
+
+IDD_SETTINGS DIALOGEX 0, 0, 266, 286
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "FPVCam"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Adapter", IDC_STATIC, 7, 5, 252, 56
+    LTEXT           "", IDC_ADAPTER, 15, 17, 236, 18, SS_NOPREFIX
+    PUSHBUTTON      "Switch to WinUSB driver...", IDC_DRIVER, 15, 39, 112, 14
+
+    GROUPBOX        "Channel", IDC_STATIC, 7, 65, 252, 66
+    LTEXT           "System:", IDC_STATIC, 15, 80, 48, 8
+    COMBOBOX        IDC_SYSTEM, 66, 78, 86, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Channel:", IDC_STATIC, 15, 96, 48, 8
+    COMBOBOX        IDC_CHANNEL, 66, 94, 86, 220, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Frequency:", IDC_STATIC, 15, 112, 48, 8
+    EDITTEXT        IDC_MHZ, 66, 110, 36, 12, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT           "MHz", IDC_STATIC, 106, 112, 20, 8
+    PUSHBUTTON      "Scan for signals", IDC_SCAN, 160, 78, 91, 14
+    COMBOBOX        IDC_SCAN_SYSTEMS, 160, 94, 91, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    GROUPBOX        "Reception", IDC_STATIC, 7, 135, 252, 64
+    LTEXT           "Antennas:", IDC_STATIC, 15, 150, 48, 8
+    COMBOBOX        IDC_ANTENNAS, 66, 148, 185, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "Automatic gain", IDC_GAIN_AUTO, 15, 167, 72, 10
+    LTEXT           "Fixed gain:", IDC_GAIN_LABEL, 108, 168, 40, 8
+    EDITTEXT        IDC_GAIN, 150, 166, 24, 12, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT           "dB (0 to 49)", IDC_GAIN_UNIT, 178, 168, 60, 8
+    AUTOCHECKBOX    "Comb filter for analog video (cleaner fine detail, more processor use)", IDC_COMB, 15, 183, 240, 10
+
+    AUTOCHECKBOX    "Scan for signals when FPVCam starts", IDC_SCAN_START, 9, 205, 250, 10
+    AUTOCHECKBOX    "Start FPVCam when I sign in to Windows", IDC_AUTOSTART, 9, 219, 250, 10
+
+    LTEXT           "", IDC_STATUS, 9, 236, 250, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+    LTEXT           "", IDC_CAMERA, 9, 247, 250, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+
+    DEFPUSHBUTTON   "OK", IDOK, 101, 265, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 155, 265, 50, 14
+    PUSHBUTTON      "Apply", IDC_APPLY, 209, 265, 50, 14
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     FPVCAM_VERSION_COMMA
+PRODUCTVERSION  FPVCAM_VERSION_COMMA
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "FPVCam: FPV video receiver as a camera"
+            VALUE "ProductName", "FPVCam"
+            VALUE "FileVersion", FPVCAM_VERSION_TEXT
+            VALUE "ProductVersion", FPVCAM_VERSION_TEXT
+            VALUE "LegalCopyright", "GPL-2.0. Radio and decoders: kepyur, wifi-sdr, devourer."
+            VALUE "OriginalFilename", "FPVCam.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

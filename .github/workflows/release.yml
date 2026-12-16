@@ -1,0 +1,88 @@
+# Builds FPVCam on every push and pull request; on a tag v* also publishes a release with the installer, a zip of
+# the programs and the complete source (with submodules, which GitHub's own source archives leave out).
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false  # build.ps1 takes the ones it needs (not kepyur's large reference trees)
+
+      - name: MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          location: C:\msys2-root
+
+      - name: Cache the MIPS binutils
+        uses: actions/cache@v4
+        with:
+          path: tools/mipsel
+          key: mipsel-binutils-${{ hashFiles('scripts/build-mips-binutils.sh') }}
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Build
+        shell: pwsh
+        run: |
+          .\build.ps1 -Msys C:\msys2-root\msys64
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (-not (Test-Path dist\FPVCam-Setup-*.exe)) { Write-Error 'no installer was made'; exit 1 }
+
+      - name: Engine self-tests (no adapter needed)
+        shell: pwsh
+        run: |
+          $env:MSYSTEM = 'UCRT64'; $env:CHERE_INVOKING = '1'
+          C:\msys2-root\msys64\usr\bin\bash.exe -l scripts/engine-tests.sh
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\build\msvc\bin\fpvcam_vcamtest.exe scale $env:RUNNER_TEMP\scale
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path CMakeLists.txt -Pattern 'project\(FPVCam VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          Compress-Archive -Path dist\FPVCam -DestinationPath "dist\FPVCam-$version-win64.zip"
+          # the complete source, submodules included
+          git ls-files --recurse-submodules | Out-File -Encoding ascii "$env:RUNNER_TEMP\files.txt"
+          tar -czf "dist\FPVCam-$version-source.tar.gz" -T "$env:RUNNER_TEMP\files.txt"
+          Get-ChildItem dist -File | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash, $_.Name }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FPVCam
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/*.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: FPVCam
+          path: dist
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "FPVCam ${GITHUB_REF_NAME#v}" --generate-notes --draft
