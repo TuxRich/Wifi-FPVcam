@@ -4,7 +4,7 @@ Receive analog or HDZero FPV video with a cheap RTL8812BU Wi-Fi adapter and use 
 
 FPVCam sits in the notification area. It turns the adapter into a video receiver with the radio and decoders of
 [kepyur](https://github.com/gilankpam/kepyur), and shows the picture to Windows as a camera named **FPVCam**
-that any program can open: Camera, OBS, Teams, a browser.
+that any program can open: Camera, OBS, FPVTrackside, vMix, a browser.
 
 - finds supported adapters and puts the WinUSB driver on them itself (no Zadig), and takes it off again
 - scans for analog (NTSC/PAL) and HDZero signals, or tunes to the channel you pick
